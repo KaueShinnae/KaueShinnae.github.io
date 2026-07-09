@@ -1,4 +1,4 @@
-$port = 5500
+$port = if ($env:PORT) { $env:PORT } else { 5500 }
 $root = $PSScriptRoot
 $listener = New-Object System.Net.HttpListener
 $listener.Prefixes.Add("http://localhost:$port/")
